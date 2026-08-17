@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissor</title>
+</head>
+
+<body>
+
+    <h1>Rock Paper Scissor</h1>
+
+    <button onclick="play('rock')">🪨 Rock</button>
+    <button onclick="play('paper')">📄 Paper</button>
+    <button onclick="play('scissor')">✂️ Scissor</button>
+
+    <div id="result"></div>
+    <div id="score"></div>
+
+    <script>
+        let userScore = 0;
+        let computerScore = 0;
+
+        function play(userChoice) {
+
+            const choices = ['rock', 'paper', 'scissor'];
+
+            const computerChoice =
+                choices[Math.floor(Math.random() * choices.length)];
+
+            let resultText = "";
+
+            if (userChoice === computerChoice) {
+                resultText = "It's a Draw 🙌";
+            }
+
+            else if (
+                (userChoice === 'rock' && computerChoice === 'scissor') ||
+                (userChoice === 'scissor' && computerChoice === 'paper') ||
+                (userChoice === 'paper' && computerChoice === 'rock')
+            ) {
+                resultText = "You Won 🥳";
+                userScore++;
+            }
+
+            else {
+                resultText = "You Lost 😒";
+                computerScore++;
+            }
+
+            document.getElementById("result").innerHTML =
+                `You chose: ${userChoice}<br>
+                 Computer chose: ${computerChoice}<br>
+                 ${resultText}`;
+
+            document.getElementById("score").innerHTML =
+                `Your Score: ${userScore} | Computer Score: ${computerScore}`;
+        }
+    </script>
+
+</body>
+</html>
