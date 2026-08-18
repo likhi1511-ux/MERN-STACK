@@ -40,3 +40,9 @@ console.log("3");
 fetch('https://jsonplaceholder.typicode.com/todos/1')
       .then(response => response.json())
       .then((data) => console.log(data))
+       .catch((error) => console.log(error))
+       async function getData(){
+        const res =await fetch('https://jsonplaceholder.typicode.com/todos/1')
+        const data=response.json();
+        console.log(data);
+       }
