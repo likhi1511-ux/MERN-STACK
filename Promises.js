@@ -1,16 +1,19 @@
 console.log("start");
+
 const promise = new Promise((resolve, reject) => {
 
     setTimeout(() => {
         resolve("Data fetched successfully");
-    }, 4000)
+    }, 4000);
 
-})
-async function test(){
-    const result=await promise;
+});
+
+async function test() {
+    const result = await promise;
     console.log(result);
 }
-test()
+
+test();
 
 promise.then((result) => {
     console.log(result);
@@ -21,13 +24,17 @@ promise.then((result) => {
 console.log("end");
 
 
+// Async function
 async function hello() {
     return "hello";
 }
 
-hello().then((result) =>{ console.log(result)});
+hello().then((result) => {
+    console.log(result);
+});
 
 
+// setTimeout example
 console.log("1");
 
 setTimeout(() => {
@@ -37,12 +44,49 @@ setTimeout(() => {
 console.log("2");
 
 console.log("3");
-fetch('https://jsonplaceholder.typicode.com/todos/1')
-      .then(response => response.json())
-      .then((data) => console.log(data))
-       .catch((error) => console.log(error))
-       async function getData(){
-        const res =await fetch('https://jsonplaceholder.typicode.com/todos/1')
-        const data=response.json();
+
+
+// JSONPlaceholder - /todos/1
+const getTodo = async () => {
+
+    try {
+
+        const res = await fetch(
+            'https://jsonplaceholder.typicode.com/todos/1'
+        );
+
+        const data = await res.json();
+
         console.log(data);
-       }
+
+    } catch (error) {
+        console.log(error);
+    }
+
+};
+
+getTodo();
+
+
+// JSONPlaceholder - print names
+const getData = async () => {
+
+    try {
+
+        const res = await fetch(
+            'https://jsonplaceholder.typicode.com/users'
+        );
+
+        const data = await res.json();
+
+        data.map((user) => {
+            console.log(user.name);
+        });
+
+    } catch (error) {
+        console.log(error);
+    }
+
+};
+
+getData();
